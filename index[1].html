@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAMLA STORE</title>
+<meta name="claude:search" content="MAMLA STORE is an Arabic online shop page for perfumes and accessories. Visitors browse products, fill a cart and send the order over WhatsApp. It has a dark and gold look and an owner panel for editing products and prices.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0d0b;--card:#1a1714;--line:#332c24;--text:#f4eee4;--mute:#a99f90;--gold:#d4af6a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#15110a;border-radius:99px;padding:8px 20px;font-weight:600;text-decoration:none;display:inline-block;text-align:center}
+.ghost{background:transparent;color:var(--gold)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:#0f0d0bee;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.logo{font:600 26px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold);direction:ltr}
+.acts{display:flex;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;direction:ltr}
+.hero{text-align:center;padding:64px 16px 48px;background:radial-gradient(circle at 50% 0,#3a2d18,transparent 70%)}
+.hero h1{font:600 clamp(40px,11vw,76px) 'Cormorant Garamond',serif;letter-spacing:6px;color:var(--gold);direction:ltr;line-height:1.1}
+.hero p{color:var(--mute);margin:12px 0 24px}
+</style>
+<header><div class="wrap"><span class="brand"><svg width="42" height="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#0f0d0b" stroke="#d4af6a" stroke-width="5"/><circle cx="100" cy="100" r="80" fill="none" stroke="#d4af6a" stroke-width="1.5"/><path d="M52 142V72l48 52 48-52v70" fill="none" stroke="#d4af6a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 36c10 14 15 21 15 29a15 15 0 0 1-30 0c0-8 5-15 15-29z" fill="#d4af6a"/></svg><span class="logo">MAMLA</span></span><div class="acts"><button class="ghost" id="adminBtn" hidden>لوحة التحكم</button><button id="cartBtn">السلة (<span id="count">0</span>)</button></div></div><div class="wrap search"><input id="q" type="search" placeholder="دوّر على عطر أو منتج..." aria-label="بحث"></div></header>
+<section class="hero"><svg width="132" height="132" role="img" aria-label="MAMLA" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#0f0d0b" stroke="#d4af6a" stroke-width="5"/><circle cx="100" cy="100" r="80" fill="none" stroke="#d4af6a" stroke-width="1.5"/><path d="M52 142V72l48 52 48-52v70" fill="none" stroke="#d4af6a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 36c10 14 15 21 15 29a15 15 0 0 1-30 0c0-8 5-15 15-29z" fill="#d4af6a"/></svg><h1>MAMLA STORE</h1><p>قلّب على الرف واختار · واطلب على واتساب</p><a class="btn" href="#shop">تسوّق الآن</a></section>
+<style>
+.search{padding-bottom:10px}
+#shop{scroll-margin-top:130px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.shelf{margin:22px 0 36px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 0;align-items:flex-end;scrollbar-width:none;background:linear-gradient(#0f0d0b,#2a2015)}
+.item{scroll-snap-align:center;flex:0 0 min(62vw,230px);min-width:0;background:none;border:0;border-radius:0;padding:0;color:var(--text);display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.stand{height:250px;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.stand img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 14px 14px -6px #000d;transition:transform .2s}
+.stand svg{width:50%;fill:none;stroke:var(--gold);stroke-width:2}
+.item:hover img,.item:focus-visible img{transform:translateY(-8px)}
+.plank{height:18px;background:linear-gradient(#b08550,#6d4a27 45%,#3d2814);border-radius:3px;box-shadow:0 16px 22px -8px #000}
+.tagline{margin-top:12px;font-weight:600;font-size:14px}
+.item .price{margin-bottom:8px}
+</style>
+<main class="wrap" id="shop">
+<div class="chips" id="chips"></div>
+<div id="shelves"></div>
+</main>
+<style>
+#viewer{text-align:center}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;direction:ltr}
+.gallery img{flex:0 0 100%;min-width:0;width:100%;height:46vh;object-fit:contain;scroll-snap-align:center}
+.thumbs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+#vdesc{white-space:pre-line;text-align:start;color:var(--mute);margin:8px 0}
+#vprice{color:var(--gold);font-weight:800;font-size:22px}
+</style>
+<dialog id="viewer"><div class="head"><h2 id="vname"></h2><button class="ghost mini" data-close>إغلاق</button></div>
+<div class="gallery" id="gallery"></div><div class="thumbs" id="thumbs"></div>
+<p id="vprice"></p><p id="vdesc"></p><button id="vadd">أضف للسلة</button></dialog>
+<style>
+footer{border-top:1px solid var(--line);text-align:center;padding:32px 16px}
+footer .num{font-size:22px;font-weight:800;direction:ltr;margin:6px 0 14px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+</style>
+<footer><p>للتواصل والطلبات</p><p class="num">01097118642</p><div class="row"><a class="btn" href="https://wa.me/201097118642" target="_blank" rel="noopener">واتساب</a><button class="ghost" id="copy">انسخ الرقم</button></div></footer>
+<style>
+dialog{margin:auto;width:min(480px,94vw);max-height:90vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px}
+dialog::backdrop{background:#000b}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.line{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.line span{flex:1}
+.mini{padding:2px 12px}
+.stack{display:grid;gap:10px;margin-top:12px}
+</style>
+<dialog id="cart"><div class="head"><h2>السلة</h2><button class="ghost mini" data-close>إغلاق</button></div>
+<div id="lines"></div><p class="price" id="total"></p>
+<div class="stack"><input id="cname" placeholder="الاسم"><input id="caddr" placeholder="العنوان"><a class="btn" id="send" target="_blank" rel="noopener">ابعت الطلب على واتساب</a></div></dialog>
+<dialog id="admin"><div class="head"><h2>لوحة التحكم</h2><button class="ghost mini" data-close>إغلاق</button></div>
+<form class="stack" id="form"><input id="fname" placeholder="اسم المنتج" required><input id="fprice" type="number" min="0" step="any" placeholder="السعر بالجنيه" required><input id="fcat" placeholder="القسم (برفيوم، ساعات...)" required><textarea id="fdesc" placeholder="وصف قصير"></textarea><label>صورة المنتج<input id="fimg" type="file" accept="image/*"></label><button id="save">إضافة المنتج</button><button type="button" class="ghost" id="reset">منتج جديد</button><p id="msg" role="status"></p></form>
+<div id="list"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const SAMPLES=[
+{id:'coco100',name:'Coco Mademoiselle · Chanel',price:8750,cat:'برفيوم',keys:'كوكو مادموزيل مدموزيل شانيل coco chanel perfume عطر حريمي',imgs:['coco-front','coco-back','coco-side','coco-top'],desc:'كوكو مادموزيل أو دو بارفان · 100 مل · حريمي\nأصلي 100% · العلبة بسلوفانها · صنع في فرنسا\nالنوتات: برتقال وبرغموت، ورد وياسمين، باتشولي وفانيليا'},
+{id:'konica',name:'كاميرا Konica EU-mini',price:1500,cat:'كاميرات',max:1,keys:'كونيكا camera فيلم robinson',imgs:['cam-front','cam-top','cam-back','cam-bottom'],desc:'كاميرا فيلم 35 مم · إصدار تذكاري Robinson لرأس الألفية 1.1.2000\nمستعملة، ومعاها حبل التعليق\nفيها خدوش في الظهر، وأثر لزق تحت، وتقشير على غطا العدسة\nلم يتم اختبار التشغيل · قطعة واحدة'}];
+const BOTTLE='<svg viewBox="0 0 64 64"><rect x="14" y="24" width="36" height="34" rx="8"/><path d="M26 24v-8h12v8M24 8h16v8H24zM24 41h16"/></svg>';
+let items=SAMPLES,cat='الكل',cart={},db=null,assets=null,editing=null,armed=null,live=false;
+try{cart=JSON.parse(localStorage.getItem('mamla-cart'))||{};$('cname').value=localStorage.getItem('mamla-name')||'';$('caddr').value=localStorage.getItem('mamla-addr')||''}catch(e){}
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const btn=(text,cls,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
+const money=n=>Number(n).toLocaleString('en-US')+' ج.م';
+const pics=p=>p.imgs&&p.imgs.length&&!p.imageId?p.imgs.map(n=>'img/'+n+'.jpg'):p.imageId?['/_blob/'+encodeURIComponent(p.imageId)]:[];
+const norm=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+let viewing=null;
+function view(p){viewing=p.id;$('vname').textContent=p.name;$('vprice').textContent=money(p.price);$('vdesc').textContent=p.desc||'';$('vadd').textContent='أضف للسلة';
+ const big=pics(p).map(src=>{const i=el('img');i.src=src;i.alt=p.name;return i});$('gallery').replaceChildren(...big);
+ $('thumbs').replaceChildren(...(big.length>1?big:[]).map(x=>{const t=el('img');t.src=x.src;t.alt='صورة';t.onclick=()=>x.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});return t}));
+ $('viewer').showModal();$('gallery').scrollLeft=0}
+$('vadd').onclick=()=>{add(viewing,1);$('vadd').textContent='اتضاف ✓'};
+function render(){
+ const cats=['الكل',...new Set(items.map(p=>p.cat))];if(!cats.includes(cat))cat='الكل';
+ $('chips').replaceChildren(...cats.map(c=>btn(c,c===cat?'':'ghost',()=>{cat=c;render()})));
+ const q=norm($('q').value.trim());
+ const shown=items.filter(p=>(cat==='الكل'||p.cat===cat)&&norm(p.name+' '+p.cat+' '+(p.desc||'')+' '+(p.keys||'')).includes(q));
+ $('shelves').replaceChildren(...[...new Set(shown.map(p=>p.cat))].map(c=>{
+  const list=shown.filter(p=>p.cat===c),sec=el('section','shelf'),head=el('div','shead'),rail=el('div','rail');
+  const go=d=>rail.scrollBy({left:d*230,behavior:'smooth'});
+  const nav=el('div','acts');if(list.length>1)nav.append(btn('›','ghost mini',()=>go(1)),btn('‹','ghost mini',()=>go(-1)));
+  head.append(el('h2','','رف ال'+c),nav);
+  rail.append(...list.map(p=>{const it=btn('','item',()=>view(p)),stand=el('div','stand'),src=pics(p)[0];
+   if(src){const i=el('img');i.src=src;i.alt=p.name;stand.append(i)}else stand.innerHTML=BOTTLE;
+   const tag=el('div','tagline',p.name),pr=el('b','price',money(p.price));it.append(stand,tag,pr);return it}));
+  if(list.length===1)rail.style.justifyContent='center';
+  sec.append(head,rail,el('div','plank'));return sec}));
+ if(!shown.length)$('shelves').textContent='مفيش منتج بالاسم ده.';
+ renderCart();renderList()}
+$('q').oninput=()=>{render();if($('q').value)$('shop').scrollIntoView()};
+function add(id,n){const m=(items.find(p=>p.id===id)||{}).max||99;cart[id]=Math.min((cart[id]||0)+n,m);if(cart[id]<1)delete cart[id];store('mamla-cart',JSON.stringify(cart));renderCart()}
+function renderCart(){
+ const rows=items.filter(p=>cart[p.id]);let total=0,count=0;
+ $('lines').replaceChildren(...rows.map(p=>{const q=cart[p.id];total+=q*p.price;count+=q;const d=el('div','line');d.append(el('span','',p.name+' × '+q),el('b','',money(q*p.price)),btn('+','ghost mini',()=>add(p.id,1)),btn('−','ghost mini',()=>add(p.id,-1)));return d}));
+ if(!rows.length)$('lines').textContent='السلة فاضية.';
+ $('count').textContent=count;$('total').textContent=rows.length?'الإجمالي: '+money(total):'';
+ const msg=['طلب جديد من MAMLA STORE',...rows.map(p=>'- '+p.name+' × '+cart[p.id]+' = '+money(cart[p.id]*p.price)),'الإجمالي: '+money(total),'الاسم: '+$('cname').value,'العنوان: '+$('caddr').value].join('\n');
+ $('send').href='https://wa.me/201097118642?text='+encodeURIComponent(msg);$('send').hidden=!rows.length}
+$('cname').oninput=e=>{store('mamla-name',e.target.value);renderCart()};
+$('caddr').oninput=e=>{store('mamla-addr',e.target.value);renderCart()};
+$('cartBtn').onclick=()=>$('cart').showModal();
+$('adminBtn').onclick=()=>$('admin').showModal();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText('01097118642');e.target.textContent='اتنسخ'}catch(x){e.target.textContent='انسخه يدوي من فوق'}};
+/* admin */
+const data=p=>({name:p.name,price:p.price,cat:p.cat,desc:p.desc||'',imageId:p.imageId||'',imgs:p.imgs||[],keys:p.keys||'',max:p.max||99,order:p.order||0});
+async function seed(){if(live)return;let n=0;for(const p of SAMPLES)await db.doc('products/'+p.id).set({...data(p),order:++n});await db.doc('meta/store').set({ready:true})}
+function fill(p){editing=p?p.id:null;$('form').reset();if(p){$('fname').value=p.name;$('fprice').value=p.price;$('fcat').value=p.cat;$('fdesc').value=p.desc||''}$('save').textContent=p?'حفظ التعديل':'إضافة المنتج';$('msg').textContent=''}
+function renderList(){
+ $('list').replaceChildren(...items.map(p=>{const d=el('div','line');d.append(el('span','',p.name+' · '+money(p.price)),btn('تعديل','ghost mini',()=>{fill(p);$('admin').scrollTop=0}),btn(armed===p.id?'تأكيد الحذف؟':'حذف','ghost mini',async()=>{
+  if(armed!==p.id){armed=p.id;renderList();return}armed=null;
+  try{await seed();await db.doc('products/'+p.id).delete()}catch(e){$('msg').textContent='الحذف فشل، حاول تاني.'}}));return d}))}
+$('reset').onclick=()=>fill(null);
+$('form').onsubmit=async e=>{e.preventDefault();$('save').disabled=true;$('msg').textContent='جاري الحفظ...';
+ try{const old=items.find(p=>p.id===editing)||{},file=$('fimg').files[0];let imageId=old.imageId||'';
+  if(file){if(!assets)throw 0;imageId=(await assets.upload(file)).id}
+  const p={name:$('fname').value.trim(),price:Number($('fprice').value),cat:$('fcat').value.trim(),desc:$('fdesc').value.trim(),imageId,imgs:old.imgs||[],keys:old.keys||'',max:old.max||99,order:old.order||Date.now()};
+  await seed();await db.doc('products/'+(editing||'p'+Date.now())).set(p);fill(null);$('msg').textContent='تم الحفظ'}
+ catch(x){$('msg').textContent='الحفظ فشل، حاول تاني.'}$('save').disabled=false};
+render();
+(async()=>{if(!window.claude?.use)return;
+ db=await claude.use('db');if(!db)return;
+ let docs=null,ready=false;
+ const apply=()=>{if(!docs)return;live=ready||docs.length>0;items=live?docs:SAMPLES;render()};
+ db.collection('products').onSnapshot(s=>{docs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.order-b.order);apply()},()=>{});
+ db.doc('meta/store').onSnapshot(s=>{ready=s.exists;apply()},()=>{});
+ const user=await claude.use('user');
+ if(user&&await user.canEdit()){assets=await claude.use('assets');$('adminBtn').hidden=false}})();
+</script>
+</body>
+</html>
